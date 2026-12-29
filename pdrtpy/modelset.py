@@ -602,7 +602,7 @@ class ModelSet:
                 self._supported_lines.remove_row(index)
             self._supported_lines.add_row([title, identifier])
             numerator = identifier
-            denominator = 1
+            denominator = "1"
             fakefilename = "user-" + numerator.replace("_", "")
         # numerator denominator ratio filename z title
         self.table.add_row([numerator, denominator, identifier, fakefilename, self.z, title, str(self.losangle)])

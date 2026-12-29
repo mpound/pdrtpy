@@ -60,6 +60,12 @@ class TestModelSet:
         # print(c.header)
         ms.add_model(identifier="CII_158/CO_1110", model=c, title=r"[C II] 158 $\mu$m / CO(J=11-10)")
 
+    def test_add_intensity_model(self):
+        ms = ModelSet("wk2020", z=1)
+        c = ms.get_model("CII_158") + ms.get_model("OI_63")
+        ms.add_model(identifier="CII_158+OI_63", model=c, title=r"[C II] 158 $\mu$m + [O I] 63 $\mu$m")
+        assert "CII_158+OI_63" in ms.get_models(["CII_158+OI_63"], model_type="intensity")
+
 
 class TestModelSetValidation:
     def test_bad_name_raises(self):
