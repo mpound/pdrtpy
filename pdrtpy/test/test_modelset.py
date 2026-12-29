@@ -68,6 +68,13 @@ class TestModelSet:
         assert "CII_158+OI_63" in ms.get_models(["CII_158+OI_63"], model_type="intensity")
         assert ms.get_model("CII_158+OI_63").modeltype == "intensity"
 
+    def test_add_model_without_losangle(self):
+        # the wk2006 table has no losangle column
+        ms = ModelSet("wk2006", z=1)
+        c = ms.get_model("CII_158/CO_32") * 2
+        ms.add_model(identifier="FOO/BAR", model=c, title="Foo/Bar")
+        assert ms.get_model("FOO/BAR").modeltype == "ratio"
+
 
 class TestModelSetValidation:
     def test_bad_name_raises(self):

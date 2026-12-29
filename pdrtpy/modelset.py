@@ -606,8 +606,10 @@ class ModelSet:
             numerator = identifier
             denominator = "1"
             fakefilename = "user-" + numerator.replace("_", "")
-        # numerator denominator ratio filename z title
-        self.table.add_row([numerator, denominator, identifier, fakefilename, self.z, title, str(self.losangle)])
+        # numerator denominator ratio filename z title losangle
+        row = [numerator, denominator, identifier, fakefilename, self.z, title, str(self.losangle)]
+        # only some of the ModelSets have the losangle column
+        self.table.add_row(row[: len(self.table.colnames)])
 
     def _find_ratio_elements(self, m):
         # TODO handle case of OI+CII/FIR so it is not special cased in lineratiofit.py
