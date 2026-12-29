@@ -589,6 +589,7 @@ class ModelSet:
         m._title = title
         self._user_added_models[identifier] = m
         if "/" in identifier:  # it's a ratio
+            m.modeltype = "ratio"
             if identifier in self._supported_ratios["ratio label"]:
                 # ack, there should be a way just to replace title but I can't get Table.loc to work.
                 index = np.where(self._supported_ratios["ratio label"] == identifier)[0][0]
@@ -597,15 +598,18 @@ class ModelSet:
             numerator, denominator = identifier.split("/")
             fakefilename = "user-" + numerator.replace("_", "") + "_" + denominator.replace("_", "")
         else:
+            m.modeltype = "intensity"
             if identifier in self._supported_lines["intensity label"]:
                 index = np.where(self._supported_lines["intensity label"] == identifier)[0][0]
                 self._supported_lines.remove_row(index)
             self._supported_lines.add_row([title, identifier])
             numerator = identifier
-            denominator = 1
+            denominator = "1"
             fakefilename = "user-" + numerator.replace("_", "")
-        # numerator denominator ratio filename z title
-        self.table.add_row([numerator, denominator, identifier, fakefilename, self.z, title, str(self.losangle)])
+        # numerator denominator ratio filename z title losangle
+        row = [numerator, denominator, identifier, fakefilename, self.z, title, str(self.losangle)]
+        # only some of the ModelSets have the losangle column
+        self.table.add_row(row[: len(self.table.colnames)])
 
     def _find_ratio_elements(self, m):
         # TODO handle case of OI+CII/FIR so it is not special cased in lineratiofit.py

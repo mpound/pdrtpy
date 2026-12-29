@@ -22,3 +22,13 @@ class TestModelPlot:
             shading=False,
             cmap="viridis",
         )
+
+    def test_overlay_added_model(self):
+        # this is a regression test for issue 180.
+        ms = ModelSet("wk2020", z=1)
+        ratio = ms.get_model("CII_158") / ms.get_model("CO_1110")
+        ms.add_model("CII_158/CO_1110", ratio, title=r"[C II] 158 $\mu$m / CO(J=11-10)")
+        mp = ModelPlot(ms)
+        m = Measurement(1e5, uncertainty=StdDevUncertainty(1e4), unit="", identifier="CII_158/CO_1110")
+        mp.overlay([m])
+        assert mp.axis[0].get_legend().get_title().get_text() == "Observed Ratios"
